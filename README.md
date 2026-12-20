@@ -5,3 +5,5 @@ One page, without a build step: `index.html`, `style.css` and the pictures in `i
 The app itself is downloaded from this repository's Releases. Each release holds the APK under the name `ergwave.apk`, so the button on the page always gets the newest one.
 
 Bugs in the app: please open an issue.
+
+After changing `style.css`, change the `?v=` behind it in both pages too. Otherwise browsers may show the new page with the old style for up to ten minutes.
