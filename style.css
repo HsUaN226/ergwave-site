@@ -41,34 +41,22 @@ a:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; border-ra
 .shot { border-radius: 20px; border: 1px solid var(--line); }
 .wide { width: 100%; margin-top: clamp(2.5rem, 6vw, 4rem); }
 
-/* The phone and its three points. Without tour.js (no .live): phones in a row, then the texts. */
-.tour { margin-top: clamp(5rem, 12vw, 8.5rem); }
-.tour p { margin-top: 1rem; color: var(--sub); }
-.phone img { border-radius: 28px; border: 1px solid var(--line); }
-.stage { width: min(1080px, 100% - 2.5rem); margin-inline: auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2.5rem; }
-.phone { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+/* One phone with three buttons, like the tabs in the app. The texts and the screens each lie in one spot, so nothing jumps when they change. */
+.show { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 2.5rem clamp(2rem, 6vw, 5rem); padding-top: clamp(5rem, 12vw, 8.5rem); }
+.show input { position: absolute; opacity: 0; pointer-events: none; }
+.tabs { display: grid; grid-template-columns: repeat(3, 1fr); padding: 4px; border-radius: 14px; background: var(--tile); max-width: 24rem; }
+.tabs label { padding: 0.75rem 0.5rem; border-radius: 10px; text-align: center; color: var(--sub); cursor: pointer; user-select: none; transition: background 0.2s, color 0.2s; }
+.tabs label:hover { color: var(--text); }
+.texts { display: grid; margin-top: 2rem; }
+.texts article { grid-area: 1 / 1; visibility: hidden; opacity: 0; transition: opacity 0.25s, visibility 0.25s; }
+.texts p { margin-top: 1rem; color: var(--sub); max-width: 27em; }
+.phone { display: grid; justify-self: center; width: min(290px, 70vw); }
+.phone img { grid-area: 1 / 1; border-radius: 28px; border: 1px solid var(--line); visibility: hidden; opacity: 0; transition: opacity 0.25s, visibility 0.25s; }
 
-.live.tour { height: 340svh; }
-.live .stage { display: block; position: sticky; top: 0; height: 100svh; }
-.live .phone {
-  --high: min(80svh, 680px); --side: -1;
-  display: block; position: absolute; top: 50%; left: 50%; height: var(--high); aspect-ratio: 656 / 1421;
-  transform: translate(calc(-50% + var(--side) * min(24vw, 270px)), -50%) rotate(calc(var(--side) * -2deg));
-  transition: transform 0.9s cubic-bezier(0.5, 0, 0.15, 1);
-}
-.live .phone img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.45s 0.2s; }
-.live article {
-  position: absolute; top: 50%; width: min(42%, 27rem); opacity: 0; pointer-events: none;
-  transform: translateY(-50%) scale(0.8); transition: opacity 0.2s, transform 0.2s;
-}
-.live article:nth-of-type(odd) { right: 0; transform-origin: 0 50%; }
-.live article:nth-of-type(even) { left: 0; transform-origin: 100% 50%; }
-.live[data-step="1"] .phone { --side: 1; }
-.live[data-step="0"] img:nth-child(1), .live[data-step="1"] img:nth-child(2), .live[data-step="2"] img:nth-child(3) { opacity: 1; }
-.live[data-step="0"] article:nth-of-type(1), .live[data-step="1"] article:nth-of-type(2), .live[data-step="2"] article:nth-of-type(3) {
-  opacity: 1; pointer-events: auto; transform: translateY(-50%);
-  transition: opacity 0.3s 0.4s, transform 0.55s 0.4s cubic-bezier(0.2, 1.7, 0.4, 1);
-}
+#show-gears:checked ~ .about label:nth-child(1), #show-road:checked ~ .about label:nth-child(2), #show-plan:checked ~ .about label:nth-child(3) { background: var(--orange); color: var(--dark); font-weight: 600; }
+#show-gears:checked ~ .about article:nth-child(1), #show-road:checked ~ .about article:nth-child(2), #show-plan:checked ~ .about article:nth-child(3),
+#show-gears:checked ~ .phone img:nth-child(1), #show-road:checked ~ .phone img:nth-child(2), #show-plan:checked ~ .phone img:nth-child(3) { visibility: visible; opacity: 1; }
+.show:has(input:focus-visible) .tabs { outline: 3px solid var(--blue); outline-offset: 4px; }
 
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem clamp(2rem, 6vw, 5rem); }
 main > .pair { margin-top: clamp(3rem, 8vw, 5rem); padding-block: 2.5rem; border-block: 1px solid var(--line); }
@@ -90,15 +78,10 @@ footer {
 }
 
 @media (max-width: 720px) {
-  .pair { grid-template-columns: 1fr; }
-  /* Too narrow for side by side: the text on top, the phone below it, still going from side to side. */
-  .live .phone { --high: min(58svh, 560px, 100svh - 17rem); top: auto; bottom: 3svh; transform: translate(calc(-50% + var(--side) * 11vw), 0) rotate(calc(var(--side) * -2deg)); }
-  .live article, .live article:nth-of-type(n) { top: 4svh; left: 0; right: 0; width: auto; transform: scale(0.85); transform-origin: 50% 100%; }
-  .live[data-step="0"] article:nth-of-type(1), .live[data-step="1"] article:nth-of-type(2), .live[data-step="2"] article:nth-of-type(3) { transform: none; }
-  .live article p { margin-top: 0.625rem; font-size: 1rem; line-height: 1.5; }
+  .pair, .show { grid-template-columns: 1fr; }
+  .tabs { max-width: none; }
 }
-/* Nothing flies around for people who asked their device for less motion: the phone stays where it is and things just change. */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .live .phone, .live .phone img, .live article:nth-of-type(n) { transition: none !important; }
+  .show * { transition: none !important; }
 }

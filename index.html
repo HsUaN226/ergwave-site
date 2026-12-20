@@ -11,7 +11,6 @@
   <meta property="og:image" content="img/ride.jpg">
   <link rel="icon" href="img/icon.png">
   <link rel="stylesheet" href="style.css">
-  <script src="tour.js" defer></script>
 </head>
 <body>
   <header class="wrap top">
@@ -38,29 +37,39 @@
       <img class="shot wide" src="img/ride.jpg" width="1280" height="800" alt="A ride on a tablet: power, heart rate and cadence over a canyon road, with the workout along the bottom">
     </section>
 
-    <!-- One phone for three points. tour.js moves it from side to side while the page is scrolled; without it they simply follow each other. -->
-    <section class="tour" data-step="0">
-      <div class="stage">
-        <div class="phone">
-          <img src="img/gears.jpg" width="656" height="1421" alt="A workout on a phone while shifting: the target of 212 watts with gear 7 of 13 next to it">
-          <img src="img/road.jpg" width="656" height="1421" alt="A ride on a phone along a coast road, with the readings above it">
-          <img src="img/plan.jpg" width="656" height="1421" alt="This week's planned workouts, with today's highlighted">
+    <!-- One phone with three buttons. They are radio buttons, so style.css can do it all without a script. -->
+    <section class="wrap show" aria-label="What Ergwave does">
+      <input type="radio" name="show" id="show-gears" checked>
+      <input type="radio" name="show" id="show-road">
+      <input type="radio" name="show" id="show-plan">
+      <div class="about">
+        <div class="tabs">
+          <label for="show-gears">Gears</label>
+          <label for="show-road">Road</label>
+          <label for="show-plan">Plan</label>
         </div>
-        <article>
-          <h2>ERG or free ride, one tap</h2>
-          <p>Let the trainer hold your power, or shift gears yourself. Switch any time during the ride.</p>
-          <p>Choose 13 gears, or 24 for smaller steps.</p>
-        </article>
-        <article>
-          <h2>A road that follows your workout</h2>
-          <p>Hard blocks become hills, easy ones open up. The colours show what's coming next.</p>
-          <p>Prefer plain numbers? Turn the road off.</p>
-        </article>
-        <article>
-          <h2>Your plan, already loaded</h2>
-          <p>Today's workout comes straight from intervals.icu, with your FTP. Built-in workouts and a 20-minute FTP test are there too.</p>
-          <p>Afterwards, send the ride to Strava or intervals.icu.</p>
-        </article>
+        <div class="texts">
+          <article>
+            <h2>ERG or free ride, one tap</h2>
+            <p>Let the trainer hold your power, or shift gears yourself. Switch any time during the ride.</p>
+            <p>Choose 13 gears, or 24 for smaller steps.</p>
+          </article>
+          <article>
+            <h2>A road that follows your workout</h2>
+            <p>Hard blocks become hills, easy ones open up. The colours show what's coming next.</p>
+            <p>Prefer plain numbers? Turn the road off.</p>
+          </article>
+          <article>
+            <h2>Your plan, already loaded</h2>
+            <p>Today's workout comes straight from intervals.icu, with your FTP. Built-in workouts and a 20-minute FTP test are there too.</p>
+            <p>Afterwards, send the ride to Strava or intervals.icu.</p>
+          </article>
+        </div>
+      </div>
+      <div class="phone">
+        <img src="img/gears.jpg" width="656" height="1421" alt="A workout on a phone while shifting: the target of 212 watts with gear 7 of 13 next to it">
+        <img src="img/road.jpg" width="656" height="1421" alt="A ride on a phone along a coast road, with the readings above it">
+        <img src="img/plan.jpg" width="656" height="1421" alt="This week's planned workouts, with today's highlighted">
       </div>
     </section>
 
