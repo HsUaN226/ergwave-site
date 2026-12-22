@@ -59,14 +59,14 @@ a:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; border-ra
 svg [class] { fill: var(--c); }
 
 .stage { display: grid; place-items: center; align-content: center; height: 21.25rem; border-radius: 16px; overflow: hidden; }
-.green-stage { background: #465039; gap: 1.5rem; }
+.green-stage { background: #465039; gap: 1.5rem; container-type: inline-size; } /* the pill is sized by its tile */
 .hint { color: #E3E3D8; }
 .blue-stage { background: #3D4C51; align-content: start; }
 
 /* Everything in em, so the pill keeps the app's proportions at any size. */
 .pill {
   position: relative; display: flex; align-items: center; height: 3.3em; padding: 0 1.2em; border: 0; border-radius: 9em;
-  background: var(--bg); color: var(--text); font: 400 clamp(1rem, 5.6vw, 1.875rem)/1 system-ui, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg); color: var(--text); font: 400 clamp(1rem, 6.2cqw, 1.875rem)/1 system-ui, "Segoe UI", Roboto, sans-serif;
   font-variant-numeric: tabular-nums; cursor: pointer; box-shadow: 0 0.4em 1.6em #0005; transition: transform .18s; -webkit-tap-highlight-color: transparent;
 }
 .pill:active { transform: scale(.95); }
