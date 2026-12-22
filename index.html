@@ -12,8 +12,8 @@
   <meta property="og:description" content="Free indoor training app for Android, without the clutter.">
   <meta property="og:image" content="https://ergwave.com/img/ride.jpg">
   <link rel="icon" href="img/icon.png">
-  <script src="try.js?v=b5b8db92" defer></script>
-  <link rel="stylesheet" href="style.css?v=3105b6e3">
+  <script src="try.js?v=9c0971eb" defer></script>
+  <link rel="stylesheet" href="style.css?v=a6775694">
 </head>
 <body>
   <header class="wrap top">
@@ -47,26 +47,33 @@
 
     <section class="wrap features" aria-label="What Ergwave does">
       <article>
-        <div class="stage green-stage">
-          <!-- The app's own target pill (app/src/ui/ErgTarget.tsx), drawn by the page so it's sharp at any size. It works, see try.js. -->
-          <button class="pill" type="button" aria-pressed="true" aria-label="Target 200 watts, ERG on">
+        <!-- The app's own target pill (app/src/ui/ErgTarget.tsx), drawn by the page so it's sharp at any size. try.js plays it. -->
+        <div class="stage green-stage" role="img" aria-label="The target pill: a tap on Target 200 watts turns ERG off and shows the gear instead, and another tap turns it back on">
+          <div class="pill" aria-hidden="true">
             <span class="what">Target</span><b>200 W</b><i></i><span class="said">ERG on</span>
-          </button>
-          <span class="note hint">Tap it</span>
+          </div>
         </div>
         <h2>ERG in one tap</h2>
         <p>The target is also the switch. Tap it and the trainer holds your power. Tap again and the arrows shift through 13 or 24 virtual gears.</p>
       </article>
       <article>
-        <!-- The app's workout list (WorkoutPanel.tsx). -->
-        <div class="stage blue-stage" role="img" aria-label="A week of workouts from intervals.icu, each with its power zones in colour, and today's highlighted">
-          <div class="list" aria-hidden="true">
+        <!-- The app's workout list (WorkoutPanel.tsx) over its ride screen. try.js plays picking a workout. -->
+        <div class="stage blue-stage" role="img" aria-label="A week of workouts from intervals.icu, each with its power zones in colour, and today's highlighted. A tap loads one on the ride screen, ready to start">
+          <div class="phone" aria-hidden="true">
+          <div class="screen green">
+            <div class="name"><b>Sweet spot 3×20</b><svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5"/></svg></div>
+            <div class="pill"><span class="what">Target</span><b>138 W</b><i>4</i></div>
+            <div class="blocks"></div>
+            <div class="go"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>Start</div>
+          </div>
+          <div class="list">
             <div class="pages"><b>Intervals.icu</b><span>Library</span></div>
             <div class="planned">Planned<i></i></div>
-            <div class="row today"><span>Sweet spot 3×20<small>Today · 1:30</small></span><svg viewBox="0 0 120 36" preserveAspectRatio="none" aria-hidden="true"><path class="green" d="M0 36V19.4L12.3 19.4V36Z"/><path class="orange" d="M13.3 36V10.5L39 10.5V36Z"/><path class="blue" d="M40 36V22.2L45.7 22.2V36Z"/><path class="orange" d="M46.7 36V10.5L72.3 10.5V36Z"/><path class="blue" d="M73.3 36V22.2L79 22.2V36Z"/><path class="orange" d="M80 36V10.5L105.7 10.5V36Z"/><path class="blue" d="M106.7 36V22.2L119 22.2V36Z"/></svg></div>
-            <div class="row"><span>Over-unders<small>Thu · 0:48</small></span><svg viewBox="0 0 120 36" preserveAspectRatio="none" aria-hidden="true"><path class="blue" d="M0 36V22.2L3 21.3V36Z"/><path class="blue" d="M3 36V21.3L6 20.4V36Z"/><path class="green" d="M6 36V20.4L9 19.6V36Z"/><path class="green" d="M9 36V19.6L12 18.7V36Z"/><path class="green" d="M12 36V18.7L15 17.8V36Z"/><path class="green" d="M15 36V17.8L18 17V36Z"/><path class="green" d="M18 36V17L21 16.1V36Z"/><path class="green" d="M21 36V16.1L24 15.2V36Z"/><path class="orange" d="M25 36V9.7L29 9.7V36Z"/><path class="red" d="M30 36V6.1L31.5 6.1V36Z"/><path class="orange" d="M32.5 36V9.7L36.5 9.7V36Z"/><path class="red" d="M37.5 36V6.1L39 6.1V36Z"/><path class="blue" d="M40 36V22.2L51.5 22.2V36Z"/><path class="orange" d="M52.5 36V9.7L56.5 9.7V36Z"/><path class="red" d="M57.5 36V6.1L59 6.1V36Z"/><path class="orange" d="M60 36V9.7L64 9.7V36Z"/><path class="red" d="M65 36V6.1L66.5 6.1V36Z"/><path class="blue" d="M67.5 36V22.2L79 22.2V36Z"/><path class="orange" d="M80 36V9.7L84 9.7V36Z"/><path class="red" d="M85 36V6.1L86.5 6.1V36Z"/><path class="orange" d="M87.5 36V9.7L91.5 9.7V36Z"/><path class="red" d="M92.5 36V6.1L94 6.1V36Z"/><path class="blue" d="M95 36V22.2L106.5 22.2V36Z"/><path class="blue" d="M107.5 36V22.2L119 22.2V36Z"/></svg></div>
-            <div class="row"><span>Long endurance<small>Sat · 2:30</small></span><svg viewBox="0 0 120 36" preserveAspectRatio="none" aria-hidden="true"><path class="blue" d="M0 36V20.8L11 20.8V36Z"/><path class="green" d="M12 36V17.2L51 17.2V36Z"/><path class="yellow" d="M52 36V13.3L67 13.3V36Z"/><path class="green" d="M68 36V17.2L107 17.2V36Z"/><path class="blue" d="M108 36V22.2L119 22.2V36Z"/></svg></div>
+            <div class="row today" data-watts="138" data-zone="green"><span>Sweet spot 3×20<small>Today · 1:30</small></span><svg viewBox="0 0 120 36" preserveAspectRatio="none" aria-hidden="true"><path class="green" d="M0 36V19.4L12.3 19.4V36Z"/><path class="orange" d="M13.3 36V10.5L39 10.5V36Z"/><path class="blue" d="M40 36V22.2L45.7 22.2V36Z"/><path class="orange" d="M46.7 36V10.5L72.3 10.5V36Z"/><path class="blue" d="M73.3 36V22.2L79 22.2V36Z"/><path class="orange" d="M80 36V10.5L105.7 10.5V36Z"/><path class="blue" d="M106.7 36V22.2L119 22.2V36Z"/></svg></div>
+            <div class="row" data-watts="115" data-zone="blue"><span>Over-unders<small>Thu · 0:48</small></span><svg viewBox="0 0 120 36" preserveAspectRatio="none" aria-hidden="true"><path class="blue" d="M0 36V22.2L3 21.3V36Z"/><path class="blue" d="M3 36V21.3L6 20.4V36Z"/><path class="green" d="M6 36V20.4L9 19.6V36Z"/><path class="green" d="M9 36V19.6L12 18.7V36Z"/><path class="green" d="M12 36V18.7L15 17.8V36Z"/><path class="green" d="M15 36V17.8L18 17V36Z"/><path class="green" d="M18 36V17L21 16.1V36Z"/><path class="green" d="M21 36V16.1L24 15.2V36Z"/><path class="orange" d="M25 36V9.7L29 9.7V36Z"/><path class="red" d="M30 36V6.1L31.5 6.1V36Z"/><path class="orange" d="M32.5 36V9.7L36.5 9.7V36Z"/><path class="red" d="M37.5 36V6.1L39 6.1V36Z"/><path class="blue" d="M40 36V22.2L51.5 22.2V36Z"/><path class="orange" d="M52.5 36V9.7L56.5 9.7V36Z"/><path class="red" d="M57.5 36V6.1L59 6.1V36Z"/><path class="orange" d="M60 36V9.7L64 9.7V36Z"/><path class="red" d="M65 36V6.1L66.5 6.1V36Z"/><path class="blue" d="M67.5 36V22.2L79 22.2V36Z"/><path class="orange" d="M80 36V9.7L84 9.7V36Z"/><path class="red" d="M85 36V6.1L86.5 6.1V36Z"/><path class="orange" d="M87.5 36V9.7L91.5 9.7V36Z"/><path class="red" d="M92.5 36V6.1L94 6.1V36Z"/><path class="blue" d="M95 36V22.2L106.5 22.2V36Z"/><path class="blue" d="M107.5 36V22.2L119 22.2V36Z"/></svg></div>
+            <div class="row" data-watts="127" data-zone="blue"><span>Long endurance<small>Sat · 2:30</small></span><svg viewBox="0 0 120 36" preserveAspectRatio="none" aria-hidden="true"><path class="blue" d="M0 36V20.8L11 20.8V36Z"/><path class="green" d="M12 36V17.2L51 17.2V36Z"/><path class="yellow" d="M52 36V13.3L67 13.3V36Z"/><path class="green" d="M68 36V17.2L107 17.2V36Z"/><path class="blue" d="M108 36V22.2L119 22.2V36Z"/></svg></div>
             <div class="row"><span>Recovery spin<small>Sun · 0:45</small></span><svg viewBox="0 0 120 36" preserveAspectRatio="none" aria-hidden="true"><path class="blue" d="M0 36V22.2L12.3 22.2V36Z"/><path class="green" d="M13.3 36V19.4L105.7 19.4V36Z"/><path class="blue" d="M106.7 36V22.2L119 22.2V36Z"/></svg></div>
+          </div>
           </div>
         </div>
         <h2>Your plan, already loaded</h2>
@@ -95,15 +102,9 @@
       </article>
     </section>
 
-    <section class="wrap pair">
-      <div>
-        <h3>Never lose a ride</h3>
-        <p>Your ride is saved every few seconds. If the app closes, it's waiting when you come back.</p>
-      </div>
-      <div>
-        <h3>Your data stays yours</h3>
-        <p>No Ergwave account, no ads. Rides stay on your phone until you upload them.</p>
-      </div>
+    <section class="wrap single">
+      <h3>Your data stays yours</h3>
+      <p>No Ergwave account, no ads. Rides stay on your phone until you upload them.</p>
     </section>
 
     <section class="wrap end">

@@ -15,46 +15,60 @@ if (button) button.addEventListener('click', () => {
   frame.focus();
 });
 
-// The target pill, as in the app: a tap switches between a held target and a gear, and says so for a moment.
-// It shows this by itself while it's on screen: tap, two gears up, tap. It waits while the mouse or the keyboard is on it, and stops for good once tapped.
-// With animations turned off on the device it only fades and switches, without movement (style.css).
-const pill = document.querySelector('.pill');
-if (pill) {
-  const part = (name) => pill.querySelector(name), START = 7;
-  let erg = true, gear = START, quiet;
-  const show = () => {
-    pill.setAttribute('aria-pressed', erg);
-    pill.setAttribute('aria-label', erg ? 'Target 200 watts, ERG on' : `Gear ${gear}, ERG off`);
-    part('.what').textContent = erg ? 'Target' : 'Gear';
-    part('b').textContent = erg ? '200 W' : gear;
-  };
-  const toggle = () => {
-    erg = !erg;
-    gear = START;
-    show();
-    part('.said').textContent = erg ? 'ERG on' : 'ERG off';
-    pill.classList.add('saying');
-    clearTimeout(quiet);
-    quiet = setTimeout(() => pill.classList.remove('saying'), 900);
-  };
-  const play = (name, ms) => { pill.classList.add(name); setTimeout(() => pill.classList.remove(name), ms); };
-  const tap = () => { play('tapped', 500); setTimeout(() => { if (!own) toggle(); }, 160); };
-  const shift = () => { gear++; show(); play('shifting', 450); };
-
-  const steps = [[tap, 2200], [shift, 650], [shift, 1700], [tap, 2800]]; // what happens, and the ms until the next
-  let at = 0, seen = false, own = false, timer;
+// Two parts of the app that play by themselves, over and over while they're on screen.
+// With animations turned off on the device they only fade and switch, without movement (style.css).
+const flash = (el, name, ms) => { el.classList.add(name); setTimeout(() => el.classList.remove(name), ms); };
+/** Runs the steps in turn, [what happens, ms until the next], for as long as `el` is in view. */
+function replay(el, steps) {
+  let at = 0, seen = false, timer;
   const next = () => {
-    if (!seen || own) return;
-    if (pill.matches(':hover, :focus-visible') || document.hidden) { timer = setTimeout(next, 600); return; }
+    if (!seen) return;
     const [act, ms] = steps[at];
     at = (at + 1) % steps.length;
     act();
     timer = setTimeout(next, ms);
   };
-  pill.addEventListener('click', () => { own = true; clearTimeout(timer); toggle(); });
-  new IntersectionObserver(([e]) => {
-    seen = e.isIntersecting;
+  new IntersectionObserver((all) => {
+    const now = all.at(-1).isIntersecting;
+    if (now === seen) return;
+    seen = now;
     clearTimeout(timer);
     if (seen) timer = setTimeout(next, 1200);
-  }, { threshold: 0.8 }).observe(pill);
+  }, { threshold: 0.6 }).observe(el);
+}
+
+// The target pill: a tap switches ERG off, two gears up, and a tap switches it on again.
+const pill = document.querySelector('.green-stage .pill');
+if (pill) {
+  const put = (what, value) => { pill.querySelector('.what').textContent = what; pill.querySelector('b').textContent = value; };
+  const tap = (erg) => () => {
+    flash(pill, 'tapped', 500);
+    setTimeout(() => {
+      pill.classList.toggle('off', !erg);
+      put(erg ? 'Target' : 'Gear', erg ? '200 W' : 7);
+      pill.querySelector('.said').textContent = erg ? 'ERG on' : 'ERG off';
+      flash(pill, 'saying', 900);
+    }, 160);
+  };
+  const shift = (gear) => () => { put('Gear', gear); flash(pill, 'shifting', 450); };
+  replay(pill, [[tap(false), 2200], [shift(8), 650], [shift(9), 1700], [tap(true), 2800]]);
+}
+
+// The plan: a tap on a workout puts the list away and has it on the ride screen, ready to start. Each time the next one.
+const phone = document.querySelector('.phone');
+if (phone) {
+  const screen = phone.querySelector('.screen');
+  const load = (row) => {
+    screen.className = `screen ${row.dataset.zone}`;
+    screen.querySelector('.name b').textContent = row.querySelector('span').firstChild.textContent;
+    screen.querySelector('.pill b').textContent = `${row.dataset.watts} W`;
+    screen.querySelector('.blocks').replaceChildren(row.querySelector('svg').cloneNode(true));
+  };
+  const rows = [...phone.querySelectorAll('.row[data-watts]')];
+  load(rows[0]);
+  replay(phone, rows.flatMap((row) => [
+    [() => { flash(row, 'tapped', 500); load(row); }, 420],
+    [() => phone.classList.add('loaded'), 3000],
+    [() => phone.classList.remove('loaded'), 1700],
+  ]));
 }
