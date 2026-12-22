@@ -2,7 +2,8 @@
 :root {
   --bg: #2A2826; --tile: #3A3735; --line: #4A4643;
   --text: #F4F1EA; --sub: #B3ADA6; --dark: #1B1A19;
-  --orange: #F3A57C; --blue: #7FC8E0;
+  /* The power zones, from easy to hard. */
+  --blue: #7FC8E0; --green: #A9D88C; --yellow: #F0D080; --orange: #F3A57C; --red: #F2778C; --purple: #B8A4F4;
 }
 
 * { box-sizing: border-box; }
@@ -33,9 +34,9 @@ a:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; border-ra
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 2rem; }
 .button {
   display: inline-block; padding: 0.875rem 1.75rem; border-radius: 99px;
-  background: var(--orange); color: var(--dark); font-weight: 600; text-decoration: none;
+  background: var(--green); color: var(--dark); font-weight: 600; text-decoration: none;
 }
-.button:hover { background: #f7b693; }
+.button:hover { background: #BCE3A3; }
 .note { color: var(--sub); font-size: 0.9375rem; }
 
 .shot { border-radius: 20px; border: 1px solid var(--line); }
@@ -53,11 +54,58 @@ a:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; border-ra
 /* What Ergwave does: four parts of the app, each with a picture. Two side by side, the wide pictures across. */
 .features { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.5rem, 6vw, 4rem) clamp(2rem, 5vw, 4rem); padding-top: clamp(5rem, 12vw, 8rem); }
 .features img { width: 100%; border-radius: 16px; border: 1px solid var(--line); }
+/* Zone colours in the drawings. */
+.blue { --c: var(--blue); } .green { --c: var(--green); } .yellow { --c: var(--yellow); } .orange { --c: var(--orange); } .red { --c: var(--red); } .purple { --c: var(--purple); }
+svg [class] { fill: var(--c); }
+
+.stage { display: grid; place-items: center; align-content: center; height: 21.25rem; border-radius: 16px; overflow: hidden; }
+.green-stage { background: #465039; gap: 1.5rem; }
+.hint { color: #E3E3D8; }
+.blue-stage { background: #3D4C51; align-content: start; }
+
+/* Everything in em, so the pill keeps the app's proportions at any size. */
+.pill {
+  display: flex; align-items: center; height: 3.3em; padding: 0 1.2em; border: 0; border-radius: 9em;
+  background: var(--bg); color: var(--text); font: 400 clamp(1rem, 5.6vw, 1.875rem)/1 system-ui, "Segoe UI", Roboto, sans-serif;
+  font-variant-numeric: tabular-nums; cursor: pointer; box-shadow: 0 0.4em 1.6em #0005; transition: transform .18s; -webkit-tap-highlight-color: transparent;
+}
+.pill:active { transform: scale(.95); }
+.pill:focus-visible { outline: 3px solid var(--text); outline-offset: 5px; }
+.pill .what { width: 3.2em; text-align: right; }
+.pill b { min-width: 4.4em; font-size: 1.12em; font-weight: 600; text-align: center; }
+.pill i { width: .78em; height: .78em; border-radius: 50%; background: var(--green); transition: background .18s; }
+.pill[aria-pressed=false] i { background: #8A847D; }
+.pill .said { width: 0; overflow: hidden; opacity: 0; font-size: .82em; font-weight: 600; white-space: nowrap; text-indent: .5em; transition: width .2s, opacity .2s; }
+.pill.saying .said { width: 4.1em; opacity: 1; }
+
+.list { width: min(23rem, 100% - 2rem); margin-top: 1.5rem; padding: 1rem 1.25rem; border-radius: 16px 16px 0 0; background: var(--bg); line-height: 1.35; }
+.pages { display: flex; padding: 4px; border-radius: 14px; background: var(--tile); color: var(--sub); font-size: .9375rem; text-align: center; }
+.pages > * { flex: 1; padding: .55rem 0; }
+.pages b { border-radius: 10px; background: var(--blue); color: var(--dark); font-weight: 600; }
+.planned { display: inline-flex; align-items: center; gap: .625rem; margin-block: .625rem; padding: .375rem .875rem; border-radius: 99px; background: var(--tile); font-size: .9375rem; }
+.planned i { width: .8125rem; height: .8125rem; border-radius: 50%; background: var(--green); }
+.row { display: flex; align-items: center; justify-content: space-between; gap: .875rem; padding-block: .75rem; border-top: 1px solid var(--line); }
+.row small { display: block; color: var(--sub); font-size: .8125rem; }
+.row svg { flex: none; width: 7.5rem; height: 2.25rem; }
+.today { margin-inline: -.75rem; padding-inline: .75rem; border: 0; border-radius: 10px; background: var(--tile); }
+.today + .row { border: 0; }
+
+.trace { padding: 2.5rem 1rem 1rem; border-radius: 16px; background: var(--tile); }
+.plot { position: relative; height: clamp(11rem, 27vw, 19rem); }
+.plot svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.plot .f { fill-opacity: .32; }
+.plot .l { fill: none; stroke: var(--c); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.plot .ftp { fill: none; stroke: var(--sub); stroke-width: 1.5; stroke-dasharray: .5 5; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.plot span { position: absolute; top: -1.75rem; transform: translateX(-50%); font-size: .875rem; font-weight: 600; white-space: nowrap; }
+.plot .at-ftp { left: 0; transform: translateY(-50%); padding-right: .375rem; background: var(--tile); color: var(--sub); font-size: .8125rem; font-weight: 400; }
+
 .features h2 { margin-top: 1.25rem; font-size: clamp(1.375rem, 2.6vw, 1.75rem); }
 .features p { margin-top: 0.5rem; color: var(--sub); max-width: 34em; }
 .wide-feature { grid-column: 1 / -1; }
 
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem clamp(2rem, 6vw, 5rem); }
+.pair div:first-child h3 { color: var(--yellow); }
+.pair div:last-child h3 { color: var(--purple); }
 main > .pair { margin-top: clamp(3rem, 8vw, 5rem); padding-block: 2.5rem; border-block: 1px solid var(--line); }
 .pair p { margin-top: 0.625rem; color: var(--sub); max-width: 30em; }
 
@@ -71,7 +119,7 @@ main > .pair { margin-top: clamp(3rem, 8vw, 5rem); padding-block: 2.5rem; border
 .start .pair { margin-top: 2.5rem; }
 .start ul, .start ol { margin-top: 0.75rem; padding-left: 1.25rem; color: var(--sub); }
 .start li + li { margin-top: 0.625rem; }
-.start li::marker { color: var(--orange); }
+.start li::marker { color: var(--green); }
 
 footer {
   display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; padding-block: 2rem;
@@ -80,8 +128,10 @@ footer {
 
 @media (max-width: 720px) {
   .pair, .features { grid-template-columns: 1fr; }
-  .tabs { max-width: none; }
+  .green-stage { height: 13rem; }
 }
+@media (max-width: 420px) { .plot span:not(.at-ftp) { font-size: .75rem; } }
 @media (prefers-reduced-motion: reduce) {
+  .pill, .pill * { transition: none; }
   html { scroll-behavior: auto; }
 }

@@ -14,3 +14,18 @@ if (button) button.addEventListener('click', () => {
   addEventListener('resize', fit);
   frame.focus();
 });
+
+// The target pill, as in the app: a tap switches between a held target and a gear, and says so for a moment.
+const pill = document.querySelector('.pill');
+let quiet;
+if (pill) pill.addEventListener('click', () => {
+  const erg = pill.getAttribute('aria-pressed') !== 'true';
+  pill.setAttribute('aria-pressed', erg);
+  pill.setAttribute('aria-label', erg ? 'Target 200 watts, ERG on' : 'Gear 7, ERG off');
+  pill.querySelector('.what').textContent = erg ? 'Target' : 'Gear';
+  pill.querySelector('b').textContent = erg ? '200 W' : '7';
+  pill.querySelector('.said').textContent = erg ? 'ERG on' : 'ERG off';
+  pill.classList.add('saying');
+  clearTimeout(quiet);
+  quiet = setTimeout(() => pill.classList.remove('saying'), 900);
+});
