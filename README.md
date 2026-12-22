@@ -9,3 +9,5 @@ Bugs in the app: please open an issue.
 After changing `style.css`, change the `?v=` behind it in both pages too. Otherwise browsers may show the new page with the old style for up to ten minutes.
 
 `CNAME` holds the address, `ergwave.com`. GitHub Pages needs it there; the domain itself points to GitHub in its DNS settings at Cloudflare.
+
+The same goes for `try.js`: change the `?v=` behind it in `index.html` after changing it.
