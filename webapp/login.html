@@ -1,17 +1,17 @@
 <!doctype html>
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Ergwave login</title>
-<style>body{margin:0;display:grid;place-items:center;height:100vh;background:#2A2826;color:#F4F1EA;font:400 17px/1.5 system-ui,sans-serif;text-align:center}</style></head>
+<style>body{margin:0;display:grid;place-items:center;height:100vh;background:#2A2826;color:#F4F1EA;font:400 17px/1.5 system-ui,sans-serif;text-align:center}a{color:#7FC8E0}</style></head>
 <body>
   <p id="note">Back to Ergwave…</p>
   <script>
-    // Where intervals.icu and Strava return after logging in: hands the address, with its code, to the web app and closes.
-    let handed = false;
-    try { if (window.opener) { window.opener.postMessage({ ergwaveLogin: location.href }, location.origin); handed = true; } } catch { /* another site opened it */ }
-    if (handed) window.close();
-    else {
-      document.getElementById('note').textContent = 'Logged in. You can close this window and go back to Ergwave.';
-    }
+    // Where intervals.icu and Strava return after logging in: sends the address, with its code, to the Ergwave tab and closes.
+    // A BroadcastChannel reaches it even when the login site has cut this window's link to the tab that opened it.
+    new BroadcastChannel('ergwave-login').postMessage(location.href);
+    setTimeout(() => {
+      window.close();
+      document.getElementById('note').innerHTML = 'Done. You can close this window and go back to <a href="./">Ergwave</a>.';
+    }, 300);
   </script>
 </body>
 </html>
