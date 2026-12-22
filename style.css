@@ -65,14 +65,22 @@ svg [class] { fill: var(--c); }
 
 /* Everything in em, so the pill keeps the app's proportions at any size. */
 .pill {
-  display: flex; align-items: center; height: 3.3em; padding: 0 1.2em; border: 0; border-radius: 9em;
+  position: relative; display: flex; align-items: center; height: 3.3em; padding: 0 1.2em; border: 0; border-radius: 9em;
   background: var(--bg); color: var(--text); font: 400 clamp(1rem, 5.6vw, 1.875rem)/1 system-ui, "Segoe UI", Roboto, sans-serif;
   font-variant-numeric: tabular-nums; cursor: pointer; box-shadow: 0 0.4em 1.6em #0005; transition: transform .18s; -webkit-tap-highlight-color: transparent;
 }
 .pill:active { transform: scale(.95); }
+.pill.tapped { animation: sink .5s; }
+@keyframes sink { 0%, 100% { transform: none; } 35% { transform: scale(.94); } }
+/* The finger of the tap it shows by itself. */
+.pill::after { content: ""; position: absolute; left: 50%; top: 50%; width: 2.6em; height: 2.6em; margin: -1.3em; border-radius: 50%; background: var(--text); opacity: 0; pointer-events: none; }
+.pill.tapped::after { animation: finger .5s ease-out; }
+@keyframes finger { 0% { opacity: 0; transform: scale(1.3); } 35% { opacity: .4; transform: scale(.8); } 100% { opacity: 0; transform: scale(1.5); } }
 .pill:focus-visible { outline: 3px solid var(--text); outline-offset: 5px; }
-.pill .what { width: 3.2em; text-align: right; }
-.pill b { min-width: 4.4em; font-size: 1.12em; font-weight: 600; text-align: center; }
+.pill .what { width: 3.2em; overflow: hidden; text-align: right; line-height: 1.4; transition: width .2s; }
+.pill[aria-pressed=false] .what { width: 2.5em; }
+.pill b { min-width: 4.4em; font-size: 1.12em; font-weight: 600; text-align: center; transition: transform .2s; }
+.pill.shifting b { transform: scale(1.35); }
 .pill i { width: .78em; height: .78em; border-radius: 50%; background: var(--green); transition: background .18s; }
 .pill[aria-pressed=false] i { background: #8A847D; }
 .pill .said { width: 0; overflow: hidden; opacity: 0; font-size: .82em; font-weight: 600; white-space: nowrap; text-indent: .5em; transition: width .2s, opacity .2s; }
@@ -132,6 +140,10 @@ footer {
 }
 @media (max-width: 420px) { .plot span:not(.at-ftp) { font-size: .75rem; } }
 @media (prefers-reduced-motion: reduce) {
-  .pill, .pill * { transition: none; }
+  .pill, .pill b, .pill .what { transition: none; }
+  .pill .said { transition: opacity .2s; }
+  .pill:active, .pill.tapped, .pill.shifting b { animation: none; transform: none; }
+  .pill.tapped::after { animation-name: finger-still; }
+  @keyframes finger-still { 35% { opacity: .4; } }
   html { scroll-behavior: auto; }
 }
