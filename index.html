@@ -12,7 +12,8 @@
   <meta property="og:description" content="Free indoor training app for Android, without the clutter.">
   <meta property="og:image" content="https://ergwave.com/img/ride.jpg">
   <link rel="icon" href="img/icon.png">
-  <link rel="stylesheet" href="style.css?v=b466b626">
+  <script src="try.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=7207a7a3">
 </head>
 <body>
   <header class="wrap top">
@@ -36,7 +37,12 @@
         <a class="button" href="https://github.com/HsUaN226/ergwave-site/releases/latest/download/ergwave.apk">Download for Android</a>
         <span class="note">Free, no ads or account · Version 0.16.2 · 26 MB</span>
       </p>
-      <img class="shot wide" src="img/ride.jpg" width="1280" height="800" alt="A ride on a tablet: power, heart rate and cadence over a canyon road, with the workout along the bottom">
+      <!-- The picture until it's tapped; then the real app, as a demo with simulated devices (demo/, made by app/scripts/demo.sh). -->
+      <div class="try wide">
+        <img class="shot" src="img/ride.jpg" width="1280" height="800" alt="A ride on a tablet: power, heart rate and cadence over a canyon road, with the workout along the bottom">
+        <button class="button tryit" type="button">Try it here</button>
+      </div>
+      <p class="note trynote">A live demo with simulated devices. Nothing is connected or saved.</p>
     </section>
 
     <!-- One phone with three buttons. They are radio buttons, so style.css can do it all without a script. -->

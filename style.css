@@ -41,6 +41,14 @@ a:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; border-ra
 .shot { border-radius: 20px; border: 1px solid var(--line); }
 .wide { width: 100%; margin-top: clamp(2.5rem, 6vw, 4rem); }
 
+/* The demo: the picture with a button, and once tapped the app in its place, the same size. */
+.try { position: relative; }
+.try .shot { width: 100%; }
+.tryit { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); border: 0; font: inherit; font-weight: 600; cursor: pointer; box-shadow: 0 6px 30px #0009; }
+.tryit:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+.try iframe { display: block; width: 100%; aspect-ratio: 1280 / 800; border: 1px solid var(--line); border-radius: 20px; background: var(--bg); }
+.trynote { margin-top: 0.75rem; text-align: center; }
+
 /* One phone with three buttons, like the tabs in the app. The texts and the screens each lie in one spot, so nothing jumps when they change. */
 .show { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 2.5rem clamp(2rem, 6vw, 5rem); padding-top: clamp(5rem, 12vw, 8.5rem); }
 .show input { position: absolute; opacity: 0; pointer-events: none; }
