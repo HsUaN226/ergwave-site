@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ergwave demo</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#1B1A19">
+  <link rel="icon" href="../img/icon.png">
+  <style>
+    html, body { margin: 0; height: 100%; background: #1B1A19; overflow: hidden; }
+    iframe { position: absolute; left: 50%; top: 50%; border: 0; border-radius: 22px; box-shadow: 0 0 0 1px #4A4643; transform-origin: 0 0; background: #2A2826; }
+  </style>
+</head>
+<body>
+  <!-- The demo app in one of two shapes only, a tablet held sideways or a phone held upright, scaled to fit the screen. -->
+  <iframe src="../demo/" title="Ergwave demo with simulated devices" allow="fullscreen; screen-wake-lock"></iframe>
+  <script>
+    const frame = document.querySelector('iframe');
+    const fit = () => {
+      const W = document.documentElement.clientWidth, H = document.documentElement.clientHeight;
+      const [w, h] = W >= H ? [1280, 800] : [390, 844], room = 16;
+      const k = Math.min((W - room) / w, (H - room) / h);
+      frame.style.width = `${w}px`; frame.style.height = `${h}px`;
+      frame.style.transform = `scale(${k}) translate(-50%, -50%)`;
+    };
+    fit();
+    new ResizeObserver(fit).observe(document.documentElement); // also catches the size settling after loading, and turning the phone
+  </script>
+</body>
+</html>

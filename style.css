@@ -46,7 +46,8 @@ a:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; border-ra
 .try .shot { width: 100%; }
 .tryit { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); border: 0; font: inherit; font-weight: 600; cursor: pointer; box-shadow: 0 6px 30px #0009; }
 .tryit:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
-.try iframe { display: block; width: 100%; aspect-ratio: 1280 / 800; border: 1px solid var(--line); border-radius: 20px; background: var(--bg); }
+.try.playing { aspect-ratio: 1280 / 800; overflow: hidden; border: 1px solid var(--line); border-radius: 20px; background: var(--bg); }
+.try iframe { display: block; width: 1280px; height: 800px; border: 0; transform-origin: 0 0; }
 .trynote { margin-top: 0.75rem; text-align: center; }
 
 /* What Ergwave does: four parts of the app, each with a picture. Two side by side, the wide pictures across. */
